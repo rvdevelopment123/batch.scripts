@@ -1,0 +1,7 @@
+{
+  "name": "school-parent-portal",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

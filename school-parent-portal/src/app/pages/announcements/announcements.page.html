@@ -1,0 +1,23 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Announcements</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card *ngFor="let announcement of announcements">
+    <ion-card-header>
+      <ion-card-title>{{ announcement.title }}</ion-card-title>
+      <ion-badge [color]="announcement.priority === 'high' ? 'danger' : 'primary'">
+        {{ announcement.category }}
+      </ion-badge>
+    </ion-card-header>
+    <ion-card-content>
+      <p>{{ announcement.content }}</p>
+      <small>{{ announcement.publishedDate | date }}</small>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

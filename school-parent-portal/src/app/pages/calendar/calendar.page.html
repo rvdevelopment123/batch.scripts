@@ -1,0 +1,21 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Calendar</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card *ngFor="let event of events">
+    <ion-card-header>
+      <ion-card-title>{{ event.title }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p>{{ event.description }}</p>
+      <p><strong>Date:</strong> {{ event.startDate | date }}</p>
+      <p><strong>Location:</strong> {{ event.location }}</p>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

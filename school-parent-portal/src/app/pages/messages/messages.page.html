@@ -1,0 +1,21 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Messages</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card *ngFor="let message of messages">
+    <ion-card-header>
+      <ion-card-title>{{ message.subject }}</ion-card-title>
+      <p><strong>From:</strong> {{ message.senderName }}</p>
+    </ion-card-header>
+    <ion-card-content>
+      <p>{{ message.content }}</p>
+      <small>{{ message.sentDate | date }}</small>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

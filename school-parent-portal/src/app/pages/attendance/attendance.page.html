@@ -1,0 +1,42 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Attendance</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card *ngIf="summary">
+    <ion-card-header>
+      <ion-card-title>{{ summary.month }} {{ summary.year }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="info-row">
+        <span class="label">Total Days:</span>
+        <span class="value">{{ summary.totalDays }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Present:</span>
+        <span class="value">{{ summary.presentDays }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Absent:</span>
+        <span class="value">{{ summary.absentDays }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Attendance %:</span>
+        <span class="value">{{ summary.attendancePercentage }}%</span>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <h3 class="section-title">Calendar View</h3>
+  <ion-card>
+    <ion-card-content>
+      <div class="calendar-grid">
+        <div *ngFor="let day of calendar" class="calendar-day" [class]="day.status">
+          <span>{{ day.date | date:'d' }}</span>
+        </div>
+      </div>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

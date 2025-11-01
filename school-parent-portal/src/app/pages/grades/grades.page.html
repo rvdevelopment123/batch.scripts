@@ -1,0 +1,27 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Grades</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card *ngFor="let subject of subjectGrades">
+    <ion-card-header>
+      <ion-card-title>{{ subject.subject }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="info-row">
+        <span class="label">Teacher:</span>
+        <span class="value">{{ subject.teacher }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Average:</span>
+        <span class="value">{{ subject.average }}%</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Grade:</span>
+        <span class="value">{{ subject.overallGrade }}</span>
+      </div>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

@@ -1,0 +1,39 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Profile</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card *ngIf="user">
+    <ion-card-header>
+      <ion-card-title>Parent Information</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="info-row">
+        <span class="label">Name:</span>
+        <span class="value">{{ user.name }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Email:</span>
+        <span class="value">{{ user.email }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Phone:</span>
+        <span class="value">{{ user.phone }}</span>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <h3 class="section-title">Children</h3>
+  <ion-card *ngFor="let student of students">
+    <ion-card-content>
+      <h4>{{ student.name }}</h4>
+      <p>Class: {{ student.class }} - {{ student.section }}</p>
+      <p>Roll No: {{ student.rollNumber }}</p>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

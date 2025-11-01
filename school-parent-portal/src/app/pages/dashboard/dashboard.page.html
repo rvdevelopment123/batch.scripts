@@ -1,0 +1,138 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Dashboard</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="dashboard-container">
+    <!-- Welcome Section -->
+    <div class="welcome-section ion-padding">
+      <h2>Welcome, {{ userName }}!</h2>
+      <p>Here's an overview of your child's progress</p>
+    </div>
+
+    <!-- Student Selector -->
+    <div class="student-selector ion-padding" *ngIf="students.length > 1">
+      <ion-card>
+        <ion-card-content>
+          <div class="student-chips">
+            <ion-button
+              *ngFor="let student of students"
+              [fill]="selectedStudent?.id === student.id ? 'solid' : 'outline'"
+              size="small"
+              (click)="selectStudent(student)"
+            >
+              {{ student.name }}
+            </ion-button>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Student Info Card -->
+    <div class="ion-padding" *ngIf="selectedStudent">
+      <ion-card class="student-card">
+        <ion-card-content>
+          <div class="student-info">
+            <div class="student-avatar">
+              <ion-icon name="person-outline"></ion-icon>
+            </div>
+            <div class="student-details">
+              <h3>{{ selectedStudent.name }}</h3>
+              <p>Class {{ selectedStudent.class }} - {{ selectedStudent.section }}</p>
+              <p>Roll No: {{ selectedStudent.rollNumber }}</p>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="ion-padding">
+      <ion-grid>
+        <ion-row>
+          <ion-col size="6">
+            <ion-card class="stat-card" (click)="navigateTo('/tabs/attendance')">
+              <ion-card-content>
+                <ion-icon name="calendar-outline" color="primary"></ion-icon>
+                <h4>Attendance</h4>
+                <p class="stat-value" *ngIf="attendanceSummary">
+                  {{ attendanceSummary.attendancePercentage }}%
+                </p>
+                <p class="stat-label">This Month</p>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+
+          <ion-col size="6">
+            <ion-card class="stat-card" (click)="navigateTo('/fees')">
+              <ion-card-content>
+                <ion-icon name="cash-outline" color="warning"></ion-icon>
+                <h4>Fees</h4>
+                <p class="stat-value" *ngIf="feeSummary">
+                  ${{ feeSummary.pendingAmount }}
+                </p>
+                <p class="stat-label">Pending</p>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="ion-padding">
+      <h3 class="section-title">Quick Actions</h3>
+      <ion-grid>
+        <ion-row>
+          <ion-col size="6">
+            <ion-card class="action-card" (click)="navigateTo('/tabs/grades')">
+              <ion-card-content>
+                <ion-icon name="trophy-outline" color="success"></ion-icon>
+                <p>View Grades</p>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+
+          <ion-col size="6">
+            <ion-card class="action-card" (click)="navigateTo('/tabs/assignments')">
+              <ion-card-content>
+                <ion-icon name="document-text-outline" color="tertiary"></ion-icon>
+                <p>Assignments</p>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+
+          <ion-col size="6">
+            <ion-card class="action-card" (click)="navigateTo('/announcements')">
+              <ion-card-content>
+                <ion-icon name="megaphone-outline" color="danger"></ion-icon>
+                <p>Announcements</p>
+                <ion-badge *ngIf="unreadAnnouncements > 0" color="danger">
+                  {{ unreadAnnouncements }}
+                </ion-badge>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+
+          <ion-col size="6">
+            <ion-card class="action-card" (click)="navigateTo('/messages')">
+              <ion-card-content>
+                <ion-icon name="mail-outline" color="primary"></ion-icon>
+                <p>Messages</p>
+                <ion-badge *ngIf="unreadMessages > 0" color="danger">
+                  {{ unreadMessages }}
+                </ion-badge>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </div>
+  </div>
+</ion-content>

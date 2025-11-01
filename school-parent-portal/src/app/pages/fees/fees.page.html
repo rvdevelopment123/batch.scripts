@@ -1,0 +1,40 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Fee Payment</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card *ngIf="summary">
+    <ion-card-header>
+      <ion-card-title>Fee Summary</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="info-row">
+        <span class="label">Total Fees:</span>
+        <span class="value">${{ summary.totalFees }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Paid:</span>
+        <span class="value">${{ summary.paidAmount }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Pending:</span>
+        <span class="value">${{ summary.pendingAmount }}</span>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <h3 class="section-title">Fee Details</h3>
+  <ion-card *ngFor="let fee of fees">
+    <ion-card-content>
+      <h4>{{ fee.description }}</h4>
+      <p>Amount: ${{ fee.amount }}</p>
+      <p>Due Date: {{ fee.dueDate | date }}</p>
+      <ion-badge [color]="fee.status === 'paid' ? 'success' : 'warning'">{{ fee.status }}</ion-badge>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

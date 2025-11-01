@@ -1,0 +1,21 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Assignments</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card *ngFor="let assignment of assignments">
+    <ion-card-header>
+      <ion-card-title>{{ assignment.title }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p><strong>Subject:</strong> {{ assignment.subject }}</p>
+      <p><strong>Teacher:</strong> {{ assignment.teacherName }}</p>
+      <p><strong>Due Date:</strong> {{ assignment.dueDate | date }}</p>
+      <ion-badge [color]="assignment.status === 'pending' ? 'warning' : 'success'">
+        {{ assignment.status }}
+      </ion-badge>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
